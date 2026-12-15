@@ -27,10 +27,12 @@
     },
     {
       "matchManagers": ["github-actions"],
-      "excludePackageNames": ["/^github\\/codeql-action/"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": false,
-      "description": "Never automerged: these actions run with the workflow token, so every update is reviewed by hand."
+      "description": "Never automerged: these actions run with the workflow token, so every update is reviewed by hand.",
+      "matchPackageNames": [
+        "!/^github\\/codeql-action/"
+      ]
     }
   ]
 }
