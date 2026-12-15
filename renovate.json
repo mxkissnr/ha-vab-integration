@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "7 days",
   "semanticCommits": "enabled",
   "vulnerabilityAlerts": {
     "enabled": true,
@@ -15,8 +16,8 @@
       "matchPackageNames": ["/^github\\/codeql-action/"],
       "groupName": "codeql-action",
       "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "description": "github/codeql-action's init/analyze/upload-sarif sub-actions ship from one release train and must stay version-matched, or the Analyze job fails on the mismatch."
+      "automerge": false,
+      "description": "github/codeql-action's init/analyze/upload-sarif sub-actions ship from one release train and must stay version-matched, or the Analyze job fails on the mismatch. Never automerged: these actions run with the workflow token, so every update is reviewed by hand."
     },
     {
       "matchManagers": ["github-actions"],
@@ -28,8 +29,8 @@
       "matchManagers": ["github-actions"],
       "excludePackageNames": ["/^github\\/codeql-action/"],
       "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "description": "Every action here is CI-only, safe to automerge on green."
+      "automerge": false,
+      "description": "Never automerged: these actions run with the workflow token, so every update is reviewed by hand."
     }
   ]
 }
